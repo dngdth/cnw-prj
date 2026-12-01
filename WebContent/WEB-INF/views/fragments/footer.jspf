@@ -1,0 +1,15 @@
+<%@ page pageEncoding="UTF-8" %>
+<footer class="site-footer">
+    <div class="container footer-top">
+        <div><a class="brand footer-brand" href="${ctx}/">cineverse<span class="brand-dot">.</span></a><p>Mỗi bộ phim, một thế giới để khám phá.</p></div>
+        <div class="footer-links"><a href="${ctx}/movies">Khám phá phim</a><a href="${ctx}/watchlist">Phim đã lưu</a><a href="${ctx}/about">Về chúng tôi</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Cineverse. Dự án học tập về điện ảnh.</span><span>Poster: TMDB · Điểm và nhãn tuổi là dữ liệu mẫu.</span></div>
+</footer>
+<dialog id="trailer-dialog" class="trailer-dialog" aria-labelledby="trailer-title">
+    <div class="dialog-top"><h2 id="trailer-title">Trailer phim</h2><button class="icon-button" type="button" data-close-dialog aria-label="Đóng trailer"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#close" /></svg></button></div>
+    <div id="trailer-player"></div>
+    <p>Video không phát được? <a id="trailer-external" target="_blank" rel="noopener noreferrer">Mở trên YouTube</a></p>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<%@ page pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101211">
+    <meta name="description" content="Cineverse — khám phá những bộ phim đáng nhớ, tìm câu chuyện yêu thích và lưu lại cho buổi xem tiếp theo.">
+    <title><c:out value="${pageTitle}" /> | Cineverse</title>
+    <link rel="icon" type="image/svg+xml" href="${ctx}/assets/favicon.svg">
+    <link rel="stylesheet" href="${ctx}/assets/css/style.css">
+    <link rel="stylesheet" href="${ctx}/assets/css/admin.css">
+    <script src="${ctx}/assets/js/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Đến nội dung chính</a>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="${ctx}/" aria-label="Cineverse — Trang chủ"><span class="brand-mark"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#film" /></svg></span>cineverse<span class="brand-dot">.</span></a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+            <a class="${activePage == 'home' ? 'active' : ''}" href="${ctx}/" ${activePage == 'home' ? 'aria-current="page"' : ''}>Trang chủ</a>
+            <a class="${activePage == 'movies' ? 'active' : ''}" href="${ctx}/movies" ${activePage == 'movies' ? 'aria-current="page"' : ''}>Khám phá phim</a>
+            <a class="${activePage == 'about' ? 'active' : ''}" href="${ctx}/about" ${activePage == 'about' ? 'aria-current="page"' : ''}>Về Cineverse</a>
+            <a class="${activePage == 'admin' ? 'active' : ''}" href="${ctx}/admin/movies" ${activePage == 'admin' ? 'aria-current="page"' : ''}>Quản lý phim</a>
+        </nav>
+        <div class="header-actions">
+            <a class="icon-button search-toggle" href="${ctx}/movies#search-form" aria-label="Tìm kiếm phim"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#search" /></svg></a>
+            <a class="saved-link ${activePage == 'watchlist' ? 'active' : ''}" href="${ctx}/watchlist"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#bookmark" /></svg><span>Phim đã lưu</span><span class="count">${fn:length(savedIds)}</span></a>
+        </div>
+    </div>
+</header>

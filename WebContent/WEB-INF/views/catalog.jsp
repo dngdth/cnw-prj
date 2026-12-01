@@ -1,0 +1,17 @@
+<%@ include file="fragments/tags.jspf" %>
+<%@ include file="fragments/header.jspf" %>
+<main class="container page-main" id="main">
+    <div class="page-intro"><p class="eyebrow muted">THƯ VIỆN ĐIỆN ẢNH</p><h1>Khám phá phim<span class="brand-dot">.</span></h1><p>Một bộ phim hay luôn bắt đầu bằng sự tò mò.</p></div>
+    <form action="${ctx}/movies" method="get" class="filter-panel" id="search-form" role="search">
+        <div class="search-field"><label class="sr-only" for="q">Tên phim hoặc đạo diễn</label><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#search" /></svg><input type="search" id="q" name="q" maxlength="100" placeholder="Tìm tên phim, tên gốc hoặc đạo diễn..." value="${fn:escapeXml(catalog.query.keyword)}"></div>
+        <div class="filter-field"><label for="genre">Thể loại</label><select id="genre" name="genre"><option value="">Tất cả thể loại</option><c:forEach var="genre" items="${catalog.genres}"><option value="${fn:escapeXml(genre.slug)}" ${catalog.query.genre == genre.slug ? 'selected' : ''}><c:out value="${genre.name}" /></option></c:forEach></select></div>
+        <div class="filter-field"><label for="year">Năm phát hành</label><select id="year" name="year"><option value="">Tất cả năm</option><c:forEach var="year" items="${catalog.years}"><option value="${year}" ${catalog.query.year == year ? 'selected' : ''}>${year}</option></c:forEach></select></div>
+        <div class="filter-field"><label for="sort">Sắp xếp</label><select id="sort" name="sort"><option value="popular" ${catalog.query.sort == 'popular' ? 'selected' : ''}>Nổi bật</option><option value="latest" ${catalog.query.sort == 'latest' ? 'selected' : ''}>Mới nhất</option><option value="rating" ${catalog.query.sort == 'rating' ? 'selected' : ''}>Điểm cao nhất</option></select></div>
+        <button class="button primary" type="submit">Tìm phim</button>
+    </form>
+    <div class="results-heading" aria-live="polite"><h2>${catalog.total} bộ phim<c:if test="${not empty catalog.query.keyword}"> cho “<c:out value="${catalog.query.keyword}" />”</c:if></h2><c:if test="${not empty catalog.query.keyword or not empty catalog.query.genre or catalog.query.year != 0 or catalog.query.sort != 'popular'}"><a class="text-link" href="${ctx}/movies">Xóa bộ lọc</a></c:if></div>
+    <div class="movie-grid"><c:forEach var="film" items="${catalog.movies}"><%@ include file="fragments/card.jspf" %></c:forEach></div>
+    <c:if test="${empty catalog.movies}"><div class="empty-state"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#search" /></svg><h2>Chưa tìm thấy câu chuyện này</h2><p>Thử một tên phim khác hoặc bỏ bớt bộ lọc để khám phá thêm.</p><a class="button primary" href="${ctx}/movies">Xem tất cả phim</a></div></c:if>
+    <c:if test="${catalog.totalPages > 1}"><nav class="pagination" aria-label="Phân trang phim"><c:forEach var="pageNumber" begin="1" end="${catalog.totalPages}"><c:url var="pageUrl" value="/movies"><c:param name="q" value="${catalog.query.keyword}" /><c:param name="genre" value="${catalog.query.genre}" /><c:param name="year" value="${catalog.query.year}" /><c:param name="sort" value="${catalog.query.sort}" /><c:param name="page" value="${pageNumber}" /></c:url><a class="${pageNumber == catalog.query.page ? 'current' : ''}" href="${pageUrl}" aria-label="Trang ${pageNumber}" ${pageNumber == catalog.query.page ? 'aria-current="page"' : ''}>${pageNumber}</a></c:forEach><span>Trang ${catalog.query.page} / ${catalog.totalPages}</span></nav></c:if>
+</main>
+<%@ include file="fragments/footer.jspf" %>

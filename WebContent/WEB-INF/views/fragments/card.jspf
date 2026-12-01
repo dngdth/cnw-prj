@@ -1,0 +1,21 @@
+<%@ page pageEncoding="UTF-8" %>
+<article class="movie-card">
+    <c:url var="detailUrl" value="/movie"><c:param name="id" value="${film.id}" /></c:url>
+    <div class="poster-wrap">
+        <a class="poster-link" href="${detailUrl}" aria-label="Chi tiết ${fn:escapeXml(film.title)}">
+            <img src="${ctx}/assets/images/${fn:escapeXml(film.poster)}" alt="Poster ${fn:escapeXml(film.originalTitle)}" loading="lazy" width="500" height="750">
+            <span class="poster-hover"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#play" /></svg><span>Khám phá bộ phim</span></span>
+        </a>
+        <span class="rating" title="Điểm minh họa"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#star" /></svg>${film.rating}</span>
+        <c:set var="isSaved" value="${savedIds.contains(film.id)}" />
+        <form class="save-form" action="${ctx}/watchlist" method="post">
+            <input type="hidden" name="csrf" value="${sessionScope.csrf}">
+            <input type="hidden" name="id" value="${film.id}">
+            <input type="hidden" name="action" value="${isSaved ? 'remove' : 'add'}">
+            <button class="save-button ${isSaved ? 'is-saved' : ''}" type="submit" aria-label="${isSaved ? 'Bỏ lưu' : 'Lưu'} ${fn:escapeXml(film.title)}" title="${isSaved ? 'Bỏ lưu phim' : 'Lưu phim'}"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#${isSaved ? 'check' : 'plus'}" /></svg></button>
+        </form>
+    </div>
+    <div class="card-meta"><span>${film.releaseYear}</span><span class="meta-dot">·</span><span><c:out value="${film.genre.name}" /></span></div>
+    <h3><a href="${detailUrl}"><c:out value="${film.title}" /></a></h3>
+    <p class="original-title"><c:out value="${film.originalTitle}" /><span>${film.duration} phút</span></p>
+</article>
