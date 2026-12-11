@@ -1,5 +1,5 @@
 param(
-    [string]$MySqlHome = 'F:\CNW\Xampp\mysql',
+    [string]$MySqlHome = 'C:\xampp\mysql',
     [string]$User = 'root',
     [switch]$AskPassword
 )

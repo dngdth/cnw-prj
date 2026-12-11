@@ -15,7 +15,10 @@ public class PageServlet extends BaseServlet {
         }
         Object status = request.getAttribute("javax.servlet.error.status_code");
         int code = status instanceof Integer ? (Integer) status : 404;
-        error(request, response, code, code == 404 ? "Trang bạn tìm không tồn tại." : "Trang đang tạm gián đoạn. Vui lòng thử lại sau.");
+        String message = "Trang đang tạm gián đoạn. Vui lòng thử lại sau.";
+        if (code == 403) { message = "Bạn không có quyền truy cập trang này."; }
+        else if (code == 404) { message = "Trang bạn tìm không tồn tại."; }
+        error(request, response, code, message);
     }
 
     @Override

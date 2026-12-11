@@ -11,7 +11,7 @@ import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import java.io.IOException;
 
-@javax.servlet.annotation.WebFilter("/*")
+/** Khai báo thứ tự chạy trong web.xml để luôn chạy trước AuthFilter. */
 public class WebFilter implements Filter {
     @Override public void init(FilterConfig config) { }
     @Override public void destroy() { }

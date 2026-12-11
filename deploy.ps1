@@ -1,5 +1,5 @@
 param(
-    [string]$TomcatHome = 'F:\CNW\Xampp\tomcat',
+    [string]$TomcatHome = 'C:\apache-tomcat-9',
     [string]$AppName = (Split-Path $PSScriptRoot -Leaf),
     [switch]$BuildOnly
 )

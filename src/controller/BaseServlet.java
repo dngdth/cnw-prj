@@ -1,6 +1,8 @@
 package controller;
 
+import model.bean.User;
 import model.bo.MovieBO;
+import model.bo.WatchlistBO;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -8,27 +10,56 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.Collections;
-import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.UUID;
 
 abstract class BaseServlet extends HttpServlet {
-    protected final MovieBO movieBO = new MovieBO();
+    static final String SESSION_USER = "currentUser";
+    static final String SESSION_CSRF = "csrf";
 
-    @SuppressWarnings("unchecked")
-    protected Set<Integer> savedIds(HttpServletRequest request) {
-        HttpSession session = request.getSession();
+    protected final MovieBO movieBO = new MovieBO();
+    protected final WatchlistBO watchlistBO = new WatchlistBO();
+
+    protected User currentUser(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session == null) { return null; }
         synchronized (session) {
-            Object saved = session.getAttribute("savedIds");
-            return saved == null ? Collections.emptySet() : new LinkedHashSet<>((Set<Integer>) saved);
+            Object value = session.getAttribute(SESSION_USER);
+            return value instanceof User ? (User) value : null;
         }
+    }
+
+    protected boolean validCsrf(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session == null) { return false; }
+        Object expected;
+        synchronized (session) { expected = session.getAttribute(SESSION_CSRF); }
+        return expected != null && expected.equals(request.getParameter("csrf"));
+    }
+
+    protected String safeNextPath(String rawNext) {
+        if (rawNext == null || rawNext.isEmpty()) { return null; }
+        if (!rawNext.startsWith("/") || rawNext.startsWith("//")) { return null; }
+        if (rawNext.indexOf('\r') >= 0 || rawNext.indexOf('\n') >= 0 || rawNext.indexOf('\\') >= 0) { return null; }
+        if (rawNext.startsWith("/login") || rawNext.startsWith("/register") || rawNext.startsWith("/logout")) { return null; }
+        return rawNext;
+    }
+
+    protected void redirect(HttpServletResponse response, String location) {
+        response.setStatus(HttpServletResponse.SC_SEE_OTHER);
+        response.setHeader("Location", location);
+    }
+
+    protected Set<Integer> savedIds(HttpServletRequest request) {
+        User user = currentUser(request);
+        return user == null ? Collections.emptySet() : watchlistBO.savedIds(user.getId());
     }
 
     protected void view(HttpServletRequest request, HttpServletResponse response, String name, String title, String active)
             throws ServletException, IOException {
         HttpSession session = request.getSession();
         synchronized (session) {
-            if (session.getAttribute("csrf") == null) { session.setAttribute("csrf", UUID.randomUUID().toString()); }
+            if (session.getAttribute(SESSION_CSRF) == null) { session.setAttribute(SESSION_CSRF, UUID.randomUUID().toString()); }
         }
         request.setAttribute("savedIds", savedIds(request));
         request.setAttribute("pageTitle", title);

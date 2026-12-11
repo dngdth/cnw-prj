@@ -26,6 +26,6 @@
         <c:if test="${empty catalog.movies}"><div class="empty-state"><h3>Thư viện đang được cập nhật</h3><p>Những câu chuyện mới sẽ sớm xuất hiện ở đây.</p></div></c:if>
         <div class="section-bottom"><span>Còn nhiều thế giới đang chờ bạn khám phá.</span><a class="button outline" href="${ctx}/movies">Khám phá thư viện</a></div>
     </section>
-    <section class="editorial-banner container"><div class="editorial-icon"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#bookmark" /></svg></div><div><p class="eyebrow muted">ĐỪNG ĐỂ MỘT BỘ PHIM HAY TRÔI QUA</p><h2>Một danh sách nhỏ.<br>Cho những buổi xem thật hay.</h2><p>Lưu bộ phim khiến bạn tò mò. Quay lại khi bạn sẵn sàng.</p></div><a class="button primary" href="${ctx}/watchlist">Danh sách của tôi</a></section>
+    <section class="editorial-banner container"><div class="editorial-icon"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#bookmark" /></svg></div><div><p class="eyebrow muted">ĐỪNG ĐỂ MỘT BỘ PHIM HAY TRÔI QUA</p><h2>Một danh sách nhỏ.<br>Cho những buổi xem thật hay.</h2><p>Lưu bộ phim khiến bạn tò mò theo tài khoản. Quay lại khi bạn sẵn sàng.</p></div><c:choose><c:when test="${not empty sessionScope.currentUser}"><a class="button primary" href="${ctx}/watchlist">Danh sách của tôi</a></c:when><c:otherwise><a class="button primary" href="${ctx}/login?next=%2Fwatchlist">Đăng nhập để lưu phim</a></c:otherwise></c:choose></section>
 </main>
 <%@ include file="fragments/footer.jspf" %>

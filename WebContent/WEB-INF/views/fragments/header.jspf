@@ -10,6 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="${ctx}/assets/favicon.svg">
     <link rel="stylesheet" href="${ctx}/assets/css/style.css">
     <link rel="stylesheet" href="${ctx}/assets/css/admin.css">
+    <link rel="stylesheet" href="${ctx}/assets/css/auth.css">
     <script src="${ctx}/assets/js/app.js" defer></script>
 </head>
 <body>
@@ -21,11 +22,21 @@
             <a class="${activePage == 'home' ? 'active' : ''}" href="${ctx}/" ${activePage == 'home' ? 'aria-current="page"' : ''}>Trang chủ</a>
             <a class="${activePage == 'movies' ? 'active' : ''}" href="${ctx}/movies" ${activePage == 'movies' ? 'aria-current="page"' : ''}>Khám phá phim</a>
             <a class="${activePage == 'about' ? 'active' : ''}" href="${ctx}/about" ${activePage == 'about' ? 'aria-current="page"' : ''}>Về Cineverse</a>
-            <a class="${activePage == 'admin' ? 'active' : ''}" href="${ctx}/admin/movies" ${activePage == 'admin' ? 'aria-current="page"' : ''}>Quản lý phim</a>
+            <c:if test="${not empty sessionScope.currentUser and sessionScope.currentUser.admin}"><a class="${activePage == 'admin' ? 'active' : ''}" href="${ctx}/admin/movies" ${activePage == 'admin' ? 'aria-current="page"' : ''}>Quản lý phim</a></c:if>
         </nav>
         <div class="header-actions">
             <a class="icon-button search-toggle" href="${ctx}/movies#search-form" aria-label="Tìm kiếm phim"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#search" /></svg></a>
-            <a class="saved-link ${activePage == 'watchlist' ? 'active' : ''}" href="${ctx}/watchlist"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#bookmark" /></svg><span>Phim đã lưu</span><span class="count">${fn:length(savedIds)}</span></a>
+            <c:choose>
+                <c:when test="${not empty sessionScope.currentUser}">
+                    <a class="saved-link ${activePage == 'watchlist' ? 'active' : ''}" href="${ctx}/watchlist" ${activePage == 'watchlist' ? 'aria-current="page"' : ''}><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#bookmark" /></svg><span>Phim đã lưu</span><span class="count">${fn:length(savedIds)}</span></a>
+                    <span class="user-chip" title="${fn:escapeXml(sessionScope.currentUser.fullName)} (@${fn:escapeXml(sessionScope.currentUser.username)})"><span class="user-name"><c:out value="${sessionScope.currentUser.fullName}" /></span><c:if test="${sessionScope.currentUser.admin}"><span class="role-badge">Admin</span></c:if></span>
+                    <form class="logout-form" action="${ctx}/logout" method="post"><input type="hidden" name="csrf" value="${sessionScope.csrf}"><button class="logout-button" type="submit">Đăng xuất</button></form>
+                </c:when>
+                <c:otherwise>
+                    <a class="header-link ${activePage == 'login' ? 'active' : ''}" href="${ctx}/login" ${activePage == 'login' ? 'aria-current="page"' : ''}>Đăng nhập</a>
+                    <a class="header-cta" href="${ctx}/register">Đăng ký</a>
+                </c:otherwise>
+            </c:choose>
         </div>
     </div>
 </header>

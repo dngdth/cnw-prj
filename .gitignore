@@ -1,7 +1,7 @@
 ﻿/WebContent/WEB-INF/classes/
 /*.war
 /reports/
-/tests/
+/tests/bin/
 *.class
 *.log
 .env

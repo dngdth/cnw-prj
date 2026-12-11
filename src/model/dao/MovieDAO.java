@@ -9,9 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
 /** Chỉ BO gọi DAO. Mọi SQL và JDBC của ứng dụng nằm trong package này. */
 public class MovieDAO {
@@ -80,17 +78,6 @@ public class MovieDAO {
              PreparedStatement statement = connection.prepareStatement(SELECT + " WHERE m.id <> ? ORDER BY (m.genre_id = ?) DESC, m.popularity DESC, m.id LIMIT 4")) {
             statement.setInt(1, excludedId);
             statement.setInt(2, genreId);
-            return readMovies(statement);
-        } catch (SQLException e) { throw new DataAccessException(e); }
-    }
-
-    public List<Movie> findSaved(Set<Integer> ids) {
-        if (ids.isEmpty()) { return Collections.emptyList(); }
-        String placeholders = String.join(",", Collections.nCopies(ids.size(), "?"));
-        try (Connection connection = DBConnection.open();
-             PreparedStatement statement = connection.prepareStatement(SELECT + " WHERE m.id IN (" + placeholders + ") ORDER BY m.popularity DESC, m.id")) {
-            int index = 1;
-            for (Integer id : ids) { statement.setInt(index++, id); }
             return readMovies(statement);
         } catch (SQLException e) { throw new DataAccessException(e); }
     }
@@ -169,22 +156,25 @@ public class MovieDAO {
     private List<Movie> readMovies(PreparedStatement statement) throws SQLException {
         List<Movie> movies = new ArrayList<>();
         try (ResultSet rs = statement.executeQuery()) {
-            while (rs.next()) {
-                Movie movie = new Movie();
-                movie.setId(rs.getInt("id")); movie.setTitle(rs.getString("title"));
-                movie.setOriginalTitle(rs.getString("original_title")); movie.setReleaseYear(rs.getInt("release_year"));
-                movie.setDuration(rs.getInt("duration")); movie.setCountry(rs.getString("country"));
-                movie.setDirector(rs.getString("director")); movie.setCastNames(rs.getString("cast_names"));
-                movie.setSynopsis(rs.getString("synopsis")); movie.setTagline(rs.getString("tagline"));
-                movie.setPoster(rs.getString("poster")); movie.setBackdrop(rs.getString("backdrop"));
-                movie.setTrailerId(rs.getString("trailer_id")); movie.setRating(rs.getDouble("rating"));
-                movie.setAgeRating(rs.getString("age_rating"));
-                movie.setPopularity(rs.getInt("popularity")); movie.setFeatured(rs.getBoolean("featured"));
-                Genre genre = new Genre(); genre.setId(rs.getInt("genre_id"));
-                genre.setName(rs.getString("genre_name")); genre.setSlug(rs.getString("genre_slug"));
-                movie.setGenre(genre); movies.add(movie);
-            }
+            while (rs.next()) { movies.add(readMovie(rs)); }
         }
         return movies;
+    }
+
+    static Movie readMovie(ResultSet rs) throws SQLException {
+        Movie movie = new Movie();
+        movie.setId(rs.getInt("id")); movie.setTitle(rs.getString("title"));
+        movie.setOriginalTitle(rs.getString("original_title")); movie.setReleaseYear(rs.getInt("release_year"));
+        movie.setDuration(rs.getInt("duration")); movie.setCountry(rs.getString("country"));
+        movie.setDirector(rs.getString("director")); movie.setCastNames(rs.getString("cast_names"));
+        movie.setSynopsis(rs.getString("synopsis")); movie.setTagline(rs.getString("tagline"));
+        movie.setPoster(rs.getString("poster")); movie.setBackdrop(rs.getString("backdrop"));
+        movie.setTrailerId(rs.getString("trailer_id")); movie.setRating(rs.getDouble("rating"));
+        movie.setAgeRating(rs.getString("age_rating"));
+        movie.setPopularity(rs.getInt("popularity")); movie.setFeatured(rs.getBoolean("featured"));
+        Genre genre = new Genre(); genre.setId(rs.getInt("genre_id"));
+        genre.setName(rs.getString("genre_name")); genre.setSlug(rs.getString("genre_slug"));
+        movie.setGenre(genre);
+        return movie;
     }
 }

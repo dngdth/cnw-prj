@@ -5,9 +5,7 @@ import model.bean.Movie;
 import model.bean.MovieQuery;
 import model.dao.MovieDAO;
 import model.dao.DataAccessException;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 /** Nghiệp vụ và kiểm tra dữ liệu; không phụ thuộc Servlet/JSP/JDBC. */
 public class MovieBO {
@@ -49,25 +47,6 @@ public class MovieBO {
     public List<Movie> related(Movie movie) {
         try { return movieDAO.findRelated(movie.getGenre().getId(), movie.getId()); }
         catch (DataAccessException e) { throw new CatalogException(e); }
-    }
-
-    public List<Movie> saved(Set<Integer> ids) {
-        try { return movieDAO.findSaved(ids); }
-        catch (DataAccessException e) { throw new CatalogException(e); }
-    }
-
-    public Set<Integer> updateSaved(Set<Integer> current, String rawId, String action) {
-        Set<Integer> result = new LinkedHashSet<>(current);
-        Movie movie = detail(rawId);
-        if (movie == null) { throw new IllegalArgumentException("Phim không tồn tại."); }
-        if ("remove".equals(action)) { result.remove(movie.getId()); }
-        else if ("add".equals(action)) {
-            if (result.size() >= 50 && !result.contains(movie.getId())) {
-                throw new IllegalArgumentException("Bạn có thể lưu tối đa 50 phim.");
-            }
-            result.add(movie.getId());
-        } else { throw new IllegalArgumentException("Thao tác không hợp lệ."); }
-        return result;
     }
 
     private int number(String value, int fallback) {

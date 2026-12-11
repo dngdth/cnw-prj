@@ -3,6 +3,6 @@
     "java.project.outputPath": "WebContent/WEB-INF/classes",
     "java.project.referencedLibraries": [
         "WebContent/WEB-INF/lib/**/*.jar",
-        "F:/CNW/Xampp/tomcat/lib/servlet-api.jar"
+        "C:/apache-tomcat-9/lib/servlet-api.jar"
     ]
 }

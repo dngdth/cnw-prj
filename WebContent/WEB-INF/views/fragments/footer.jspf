@@ -2,7 +2,7 @@
 <footer class="site-footer">
     <div class="container footer-top">
         <div><a class="brand footer-brand" href="${ctx}/">cineverse<span class="brand-dot">.</span></a><p>Mỗi bộ phim, một thế giới để khám phá.</p></div>
-        <div class="footer-links"><a href="${ctx}/movies">Khám phá phim</a><a href="${ctx}/watchlist">Phim đã lưu</a><a href="${ctx}/about">Về chúng tôi</a></div>
+        <div class="footer-links"><a href="${ctx}/movies">Khám phá phim</a><c:choose><c:when test="${not empty sessionScope.currentUser}"><a href="${ctx}/watchlist">Phim đã lưu</a><c:if test="${sessionScope.currentUser.admin}"><a href="${ctx}/admin/movies">Quản lý phim</a></c:if></c:when><c:otherwise><a href="${ctx}/login">Đăng nhập</a><a href="${ctx}/register">Đăng ký</a></c:otherwise></c:choose><a href="${ctx}/about">Về chúng tôi</a></div>
     </div>
     <div class="container footer-bottom"><span>© 2026 Cineverse. Dự án học tập về điện ảnh.</span><span>Poster: TMDB · Điểm và nhãn tuổi là dữ liệu mẫu.</span></div>
 </footer>

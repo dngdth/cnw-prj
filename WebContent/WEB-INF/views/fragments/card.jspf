@@ -7,13 +7,21 @@
             <span class="poster-hover"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#play" /></svg><span>Khám phá bộ phim</span></span>
         </a>
         <span class="rating" title="Điểm minh họa"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#star" /></svg>${film.rating}</span>
-        <c:set var="isSaved" value="${savedIds.contains(film.id)}" />
-        <form class="save-form" action="${ctx}/watchlist" method="post">
-            <input type="hidden" name="csrf" value="${sessionScope.csrf}">
-            <input type="hidden" name="id" value="${film.id}">
-            <input type="hidden" name="action" value="${isSaved ? 'remove' : 'add'}">
-            <button class="save-button ${isSaved ? 'is-saved' : ''}" type="submit" aria-label="${isSaved ? 'Bỏ lưu' : 'Lưu'} ${fn:escapeXml(film.title)}" title="${isSaved ? 'Bỏ lưu phim' : 'Lưu phim'}"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#${isSaved ? 'check' : 'plus'}" /></svg></button>
-        </form>
+        <c:choose>
+            <c:when test="${not empty sessionScope.currentUser}">
+                <c:set var="isSaved" value="${savedIds.contains(film.id)}" />
+                <form class="save-form" action="${ctx}/watchlist" method="post">
+                    <input type="hidden" name="csrf" value="${sessionScope.csrf}">
+                    <input type="hidden" name="id" value="${film.id}">
+                    <input type="hidden" name="action" value="${isSaved ? 'remove' : 'add'}">
+                    <button class="save-button ${isSaved ? 'is-saved' : ''}" type="submit" aria-label="${isSaved ? 'Bỏ lưu' : 'Lưu'} ${fn:escapeXml(film.title)}" title="${isSaved ? 'Bỏ lưu phim' : 'Lưu phim'}"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#${isSaved ? 'check' : 'plus'}" /></svg></button>
+                </form>
+            </c:when>
+            <c:otherwise>
+                <c:url var="loginForFilm" value="/login"><c:param name="next" value="/movie?id=${film.id}" /></c:url>
+                <a class="save-form save-button" href="${loginForFilm}" aria-label="Đăng nhập để lưu ${fn:escapeXml(film.title)}" title="Đăng nhập để lưu phim"><svg aria-hidden="true"><use href="${ctx}/assets/icons.svg#plus" /></svg></a>
+            </c:otherwise>
+        </c:choose>
     </div>
     <div class="card-meta"><span>${film.releaseYear}</span><span class="meta-dot">·</span><span><c:out value="${film.genre.name}" /></span></div>
     <h3><a href="${detailUrl}"><c:out value="${film.title}" /></a></h3>
